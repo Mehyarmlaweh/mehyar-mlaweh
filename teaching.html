@@ -38,18 +38,11 @@
   <!-- ======= Icon sprite ======= -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
       <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-      <symbol id="i-slides" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4"/></symbol>
-      <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.8 18.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.7-2.8L14 9V3"/><path d="M7.5 14h9"/></symbol>
-      <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
     </defs>
   </svg>
 
@@ -65,9 +58,10 @@
 
       <nav class="nav-links" id="nav-links" aria-label="Primary">
         <a href="index.html#about">About</a>
-        <a href="index.html#research">Research</a>
-        <a href="index.html#projects">Work</a>
-        <a href="index.html#services">Services</a>
+        <a href="index.html#publications">Publications</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#experience">Experience</a>
+        <a class="is-active" href="teaching.html" aria-current="page">Teaching</a>
       </nav>
 
       <div class="nav-actions">
@@ -75,7 +69,7 @@
           <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm" href="index.html#contact">Contact</a>
+        <a class="btn btn-primary btn-sm" href="assets/docs/Curriculum_Vitae___Mehyar_MLAWEH___EV.pdf" target="_blank" rel="noopener">CV</a>
         <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
           <svg class="icon i-menu" aria-hidden="true"><use href="#i-menu"/></svg>
           <svg class="icon i-close" aria-hidden="true"><use href="#i-close"/></svg>
@@ -85,148 +79,56 @@
     <div class="progress" aria-hidden="true"></div>
   </header>
 
-  <main id="main">
-    <!-- ======= Course header ======= -->
-    <section class="page-hero">
-      <div class="container">
-        <a class="back-link" href="index.html#research"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to portfolio</a>
-
-        <p class="eyebrow" data-reveal><span class="num">Teaching</span><span class="rule"></span>2026 – 2027</p>
-        <h1 class="course-title" data-reveal style="--d:1">Deep Learning for <em>Image Analysis</em></h1>
-        <p class="course-lead" data-reveal style="--d:2">
-          A course at PSL University. Lecture slides and labs will be published here as the course progresses.
-        </p>
-
-        <!-- Counts update themselves; a list with no items shows "Soon". -->
-        <div class="stats course-stats" data-reveal style="--d:3">
-          <div class="stat"><p class="stat-value" data-tally="list-lectures" data-empty="Soon">Soon</p><p class="stat-label">lectures</p></div>
-          <div class="stat"><p class="stat-value" data-tally="list-labs" data-empty="Soon">Soon</p><p class="stat-label">labs</p></div>
-          <div class="stat"><p class="stat-value" data-tally="list-books">14</p><p class="stat-label">reference books</p></div>
-        </div>
-      </div>
+  <main id="main" class="home">
+    <section>
+      <h1>Deep Learning for Image Analysis</h1>
+      <p class="org course-sub">PSL University, 2026–2027</p>
     </section>
 
-    <!-- ======= Resources =======
-         To publish a lecture or a lab: paste an <a class="res"> block (template in each
-         list below) inside the right list, then set its href and title. The "Coming soon" note
-         disappears automatically once a list has at least one item, and numbering and counts
-         update themselves. Books link to their official pages (never re-host a book PDF). -->
-    <section class="res-section">
-      <div class="container">
-        <div class="res-layout">
+    <!-- To publish a lecture or a lab: copy the template into the list and set its file name
+         and title. "Coming soon" hides itself once the list has an item. -->
+    <section>
+      <h2>Lectures</h2>
+      <ul class="plain" id="list-lectures">
+        <li class="empty">Coming soon.</li>
+        <!-- <li><a href="assets/docs/teaching/dl-image-analysis/lectures/FILE_NAME.pdf" target="_blank" rel="noopener">Lecture 1: title</a></li> -->
+      </ul>
+    </section>
 
-          <!-- Lectures -->
-          <div class="card res-group" data-reveal>
-            <div class="res-group-head">
-              <h2><svg class="icon" aria-hidden="true"><use href="#i-slides"/></svg>Lectures</h2>
-              <span class="tag">Slides · PDF</span>
-            </div>
-            <div class="res-list" id="list-lectures">
-              <p class="res-empty">
-                <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
-                <span><b>Coming soon</b>Lecture slides will be published here as the course progresses.</span>
-              </p>
-              <!-- Template:
-              <a class="res" href="assets/docs/teaching/dl-image-analysis/lectures/FILE_NAME.pdf" target="_blank" rel="noopener">
-                <span><span class="res-title">Lecture title</span><span class="res-meta">Lecture 1</span></span>
-              </a>
-              -->
-            </div>
-          </div>
+    <section>
+      <h2>Labs</h2>
+      <ul class="plain" id="list-labs">
+        <li class="empty">Coming soon.</li>
+        <!-- <li><a href="assets/docs/teaching/dl-image-analysis/labs/FILE_NAME.zip" download>Lab 1: title</a></li> -->
+      </ul>
+    </section>
 
-          <!-- Labs -->
-          <div class="card res-group" data-reveal style="--d:1">
-            <div class="res-group-head">
-              <h2><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>Labs</h2>
-              <span class="tag">Notebooks · ZIP</span>
-            </div>
-            <div class="res-list res-list--download" id="list-labs">
-              <p class="res-empty">
-                <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
-                <span><b>Coming soon</b>Lab notebooks and instructions will be published here as the course progresses.</span>
-              </p>
-              <!-- Template:
-              <a class="res" href="assets/docs/teaching/dl-image-analysis/labs/FILE_NAME.zip" download>
-                <span><span class="res-title">Lab 1</span><span class="res-meta">Notebook + instructions</span></span>
-              </a>
-              -->
-            </div>
-          </div>
-
-          <!-- Reference books: one wide card, one column per category.
-               Every link goes to the official page (author or publisher); "free" = free legal copy there. -->
-          <div class="card res-group res-group--wide" data-reveal>
-            <div class="res-group-head">
-              <h2><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Reference books</h2>
-              <span class="tag">Official pages</span>
-            </div>
-            <div class="res-cats" id="list-books">
-
-              <div class="res-cat">
-                <h3 class="res-cat-title">Deep learning</h3>
-                <div class="res-list">
-                  <a class="res" href="https://d2l.ai/" target="_blank" rel="noopener">
-                    <span><span class="res-title">Dive into Deep Learning</span><span class="res-meta">Zhang, Lipton, Li, Smola · Cambridge UP 2023 · free</span></span>
-                  </a>
-                  <a class="res" href="https://udlbook.github.io/udlbook/" target="_blank" rel="noopener">
-                    <span><span class="res-title">Understanding Deep Learning</span><span class="res-meta">S. J. D. Prince · MIT Press 2023 · free</span></span>
-                  </a>
-                  <a class="res" href="https://www.bishopbook.com/" target="_blank" rel="noopener">
-                    <span><span class="res-title">Deep Learning: Foundations and Concepts</span><span class="res-meta">C. M. Bishop, H. Bishop · Springer 2024 · free online</span></span>
-                  </a>
-                  <a class="res" href="https://www.deeplearningbook.org/" target="_blank" rel="noopener">
-                    <span><span class="res-title">Deep Learning</span><span class="res-meta">Goodfellow, Bengio, Courville · MIT Press 2016 · free online</span></span>
-                  </a>
-                  <a class="res" href="https://fleuret.org/francois/lbdl.html" target="_blank" rel="noopener">
-                    <span><span class="res-title">The Little Book of Deep Learning</span><span class="res-meta">F. Fleuret · 2023 · free, phone format</span></span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="res-cat">
-                <h3 class="res-cat-title">Classical computer vision</h3>
-                <div class="res-list">
-                  <a class="res" href="https://szeliski.org/Book/" target="_blank" rel="noopener">
-                    <span><span class="res-title">Computer Vision: Algorithms and Applications, 2nd ed.</span><span class="res-meta">R. Szeliski · Springer 2022 · free</span></span>
-                  </a>
-                  <a class="res" href="https://www.robots.ox.ac.uk/~vgg/hzbook/" target="_blank" rel="noopener">
-                    <span><span class="res-title">Multiple View Geometry in Computer Vision, 2nd ed.</span><span class="res-meta">R. Hartley, A. Zisserman · Cambridge UP 2004</span></span>
-                  </a>
-                  <a class="res" href="https://www.pearson.com/en-au/subject-catalog/p/computer-vision-a-modern-approach-international-edition/P200000004217/9780273764144" target="_blank" rel="noopener">
-                    <span><span class="res-title">Computer Vision: A Modern Approach, 2nd ed.</span><span class="res-meta">D. A. Forsyth, J. Ponce · Pearson 2012</span></span>
-                  </a>
-                  <a class="res" href="https://www.imageprocessingplace.com/" target="_blank" rel="noopener">
-                    <span><span class="res-title">Digital Image Processing, 4th ed.</span><span class="res-meta">R. C. Gonzalez, R. E. Woods · Pearson 2018</span></span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="res-cat">
-                <h3 class="res-cat-title">LLMs &amp; modern vision</h3>
-                <div class="res-list">
-                  <a class="res" href="https://visionbook.mit.edu/" target="_blank" rel="noopener">
-                    <span><span class="res-title">Foundations of Computer Vision</span><span class="res-meta">Torralba, Isola, Freeman · MIT Press 2024 · free online</span></span>
-                  </a>
-                  <a class="res" href="https://arxiv.org/abs/2309.10020" target="_blank" rel="noopener">
-                    <span><span class="res-title">Multimodal Foundation Models: From Specialists to General-Purpose Assistants</span><span class="res-meta">C. Li et al. · Found. Trends CGV 2024 · free</span></span>
-                  </a>
-                  <a class="res" href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">
-                    <span><span class="res-title">Speech and Language Processing, 3rd ed. draft</span><span class="res-meta">D. Jurafsky, J. H. Martin · 2026 draft · free</span></span>
-                  </a>
-                  <a class="res" href="https://arxiv.org/abs/2501.09223" target="_blank" rel="noopener">
-                    <span><span class="res-title">Foundations of Large Language Models</span><span class="res-meta">T. Xiao, J. Zhu · arXiv 2025 · free</span></span>
-                  </a>
-                  <a class="res" href="https://www.manning.com/books/build-a-large-language-model-from-scratch" target="_blank" rel="noopener">
-                    <span><span class="res-title">Build a Large Language Model (From Scratch)</span><span class="res-meta">S. Raschka · Manning 2024 · code free on GitHub</span></span>
-                  </a>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-      </div>
+    <!-- Books link to their official pages only (never re-host a book PDF). -->
+    <section id="books">
+      <h2>Reference books</h2>
+      <h3>Deep learning</h3>
+      <ul class="plain books">
+        <li><a href="https://d2l.ai/" target="_blank" rel="noopener">Dive into Deep Learning</a><span class="org">Zhang, Lipton, Li, Smola · Cambridge UP 2023 · free</span></li>
+        <li><a href="https://udlbook.github.io/udlbook/" target="_blank" rel="noopener">Understanding Deep Learning</a><span class="org">S. J. D. Prince · MIT Press 2023 · free</span></li>
+        <li><a href="https://www.bishopbook.com/" target="_blank" rel="noopener">Deep Learning: Foundations and Concepts</a><span class="org">C. M. Bishop, H. Bishop · Springer 2024 · free online</span></li>
+        <li><a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener">Deep Learning</a><span class="org">Goodfellow, Bengio, Courville · MIT Press 2016 · free online</span></li>
+        <li><a href="https://fleuret.org/francois/lbdl.html" target="_blank" rel="noopener">The Little Book of Deep Learning</a><span class="org">F. Fleuret · 2023 · free, phone format</span></li>
+      </ul>
+      <h3>Classical computer vision</h3>
+      <ul class="plain books">
+        <li><a href="https://szeliski.org/Book/" target="_blank" rel="noopener">Computer Vision: Algorithms and Applications, 2nd ed.</a><span class="org">R. Szeliski · Springer 2022 · free</span></li>
+        <li><a href="https://www.robots.ox.ac.uk/~vgg/hzbook/" target="_blank" rel="noopener">Multiple View Geometry in Computer Vision, 2nd ed.</a><span class="org">R. Hartley, A. Zisserman · Cambridge UP 2004</span></li>
+        <li><a href="https://www.pearson.com/en-au/subject-catalog/p/computer-vision-a-modern-approach-international-edition/P200000004217/9780273764144" target="_blank" rel="noopener">Computer Vision: A Modern Approach, 2nd ed.</a><span class="org">D. A. Forsyth, J. Ponce · Pearson 2012</span></li>
+        <li><a href="https://www.imageprocessingplace.com/" target="_blank" rel="noopener">Digital Image Processing, 4th ed.</a><span class="org">R. C. Gonzalez, R. E. Woods · Pearson 2018</span></li>
+      </ul>
+      <h3>LLMs &amp; modern vision</h3>
+      <ul class="plain books">
+        <li><a href="https://visionbook.mit.edu/" target="_blank" rel="noopener">Foundations of Computer Vision</a><span class="org">Torralba, Isola, Freeman · MIT Press 2024 · free online</span></li>
+        <li><a href="https://arxiv.org/abs/2309.10020" target="_blank" rel="noopener">Multimodal Foundation Models: From Specialists to General-Purpose Assistants</a><span class="org">C. Li et al. · Found. Trends CGV 2024 · free</span></li>
+        <li><a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">Speech and Language Processing, 3rd ed. draft</a><span class="org">D. Jurafsky, J. H. Martin · 2026 draft · free</span></li>
+        <li><a href="https://arxiv.org/abs/2501.09223" target="_blank" rel="noopener">Foundations of Large Language Models</a><span class="org">T. Xiao, J. Zhu · arXiv 2025 · free</span></li>
+        <li><a href="https://www.manning.com/books/build-a-large-language-model-from-scratch" target="_blank" rel="noopener">Build a Large Language Model (From Scratch)</a><span class="org">S. Raschka · Manning 2024 · code free on GitHub</span></li>
+      </ul>
     </section>
   </main>
 
