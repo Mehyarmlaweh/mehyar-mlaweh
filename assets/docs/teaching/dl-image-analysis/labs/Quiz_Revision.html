@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Vision — Quiz Revision</title>
+<meta name="claude:search" content="Revision pack of in-class Kahoot quizzes for a computer vision course. Each lecture has its own folder listing the questions, the four coloured answer choices and the correct answer. A self-test mode hides the answers so students can practise. Clean card layout, light and dark. Also called a quiz review or study sheet.">
+<style>
+:root{
+  --bg:#f6f7fb;--panel:#fff;--ink:#1d2433;--muted:#64708a;--line:#e3e7f0;--accent:#46178f;--accent-soft:#efe8fa;
+  --red:#e21b3c;--blue:#1368ce;--yellow:#d89e00;--green:#26890c;--ok:#1f8a3b;--ok-bg:#e7f6ea;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#12141c;--panel:#1b1e29;--ink:#e8ebf4;--muted:#9aa4bd;--line:#2c3142;--accent:#b793f0;--accent-soft:#2a2240;--ok:#5ad27a;--ok-bg:#16301f}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+code{font:0.92em ui-monospace,Menlo,Consolas,monospace;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+aside h1{font-size:16px;margin:0 6px 4px;letter-spacing:.2px}
+aside .sub{margin:0 6px 16px;color:var(--muted);font-size:13px}
+.tree{list-style:none;margin:0;padding:0}
+.folder>button.fbtn{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:8px 8px;border-radius:8px;cursor:pointer}
+.folder>button.fbtn:hover{background:var(--accent-soft)}
+.folder.active>button.fbtn{background:var(--accent-soft);font-weight:600}
+.fbtn .ico{width:18px;flex:none;text-align:center}
+.fbtn .t{flex:1;line-height:1.3;font-size:14.5px}
+.fbtn .n{font-size:12px;color:var(--muted);background:var(--bg);border-radius:10px;padding:1px 8px}
+.folder ul{list-style:none;margin:2px 0 6px 26px;padding:0 0 0 10px;border-left:2px solid var(--line);display:none}
+.folder.open ul{display:block}
+.folder ul a{display:block;padding:5px 8px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:13.5px}
+.folder ul a:hover{background:var(--accent-soft);color:var(--ink)}
+main{padding:28px clamp(16px,4vw,48px) 80px;max-width:980px;width:100%}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.crumb{color:var(--muted);font-size:14px}
+.crumb a{color:var(--accent);text-decoration:none}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;user-select:none;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.toggle input{accent-color:var(--accent)}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:26px}
+.hero .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.hero h2{margin:0 0 6px;font-size:26px;line-height:1.2}
+.hero p{margin:4px 0;color:var(--muted)}
+.hero p b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;transition:.15s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .tag{font-size:12px;color:var(--accent);font-weight:700}
+.card h3{margin:2px 0 6px;font-size:17px}
+.card p{margin:0;font-size:13.5px;color:var(--muted)}
+.card .meta{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--muted)}
+.quiz{margin:0 0 36px}
+.quiz>h3{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.quiz>.qmeta{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.q .head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.q .num{flex:none;background:var(--accent);color:#fff;border-radius:8px;font-weight:700;font-size:13px;padding:2px 9px;margin-top:2px}
+.q .text{font-weight:600;font-size:17px}
+.q img.shot{max-width:100%;border-radius:10px;border:1px solid var(--line);margin:0 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;color:#fff;font-weight:600;position:relative;min-height:52px}
+.opt .sh{flex:none;width:22px;text-align:center;font-size:18px;line-height:1}
+.opt .lbl{flex:1;overflow-wrap:anywhere}
+.opt .tick{display:none;flex:none;background:#fff;color:var(--ok);border-radius:50%;width:24px;height:24px;font-size:15px;line-height:24px;text-align:center;font-weight:900}
+.o0{background:var(--red)}.o1{background:var(--blue)}.o2{background:var(--yellow)}.o3{background:var(--green)}
+.o4{background:#7a4cc2}.o5{background:#0a8a8a}
+.show .opt:not(.correct){opacity:.38}
+.show .opt.correct{outline:3px solid var(--ok);outline-offset:2px}
+.show .opt.correct .tick{display:block}
+.expl{display:none;margin-top:12px;background:var(--ok-bg);border-left:4px solid var(--ok);border-radius:8px;padding:10px 14px;font-size:14.5px}
+.show .expl{display:block}
+.reveal{margin-top:12px;font:inherit;font-size:14px;background:var(--accent-soft);color:var(--accent);border:0;border-radius:8px;padding:6px 14px;cursor:pointer;font-weight:600}
+.show .reveal{display:none}
+.hint{font-size:12.5px;color:var(--muted);margin-top:10px}
+.sel .hint{display:block}
+.hint{display:none}
+.multi{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .opts{grid-template-columns:1fr}
+}
+@media print{
+  aside,.bar .toggle,.reveal{display:none}
+  .app{display:block}.q{break-inside:avoid}
+  .opt{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .opt:not(.correct){opacity:.5}.opt.correct .tick{display:block}.expl{display:block}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1>📂 Computer Vision</h1>
+    <p class="sub">In-class Kahoot quizzes — revision pack</p>
+    <ul class="tree" id="tree"></ul>
+  </aside>
+  <main id="main"></main>
+</div>
+<script>
+const DATA = [{"order": 1, "number": "1", "slug": "01-computer-vision-foundations", "title": "Computer Vision Foundations", "topics": "What computer vision is, review of neural networks and training, first look at CNNs", "lab": "TP1: PyTorch Foundations (2 parts)", "quizzes": [{"title": "Quiz 1", "questions": [{"q": "Hubel & Wiesel's 1959 experiment on a cat's visual cortex was a breakthrough because it showed that vision is:", "options": ["Entirely dependent on colour", "A single-step process", "Non-linear and random", "Hierarchical"], "correct": [3]}, {"q": "Why didn't LeNet (1998) start the deep learning revolution right away?", "options": ["Bad architecture", "Lack of labelled data", "No activation functions", "No backpropagation"], "correct": [1]}, {"q": "A fully connected layer (FCL) has 20 input neurons and 10 output neurons. How many trainable parameters does it have in total?", "options": ["210", "220", "100", "30"], "correct": [0]}, {"q": "Why do we need a non-linear activation function g(z), like Sigmoid, in a deep neural network?", "options": ["To speed up backpropagation", "To stop the network from collapsing into a single linear model", "To make the output always positive", "To reduce the number of weights"], "correct": [1]}, {"q": "A neuron computes y = g(Σ wᵢxᵢ + b). What is the main role of the bias b?", "options": ["Increase the learning rate", "Normalise the inputs", "Act as a threshold / shift the activation function", "Prevent overfitting"], "correct": [2]}, {"q": "In the gradient descent update w_new = w_old − η · ∂L/∂w, what does η represent?", "options": ["The activation value", "The learning rate", "The error rate"], "correct": [1]}, {"q": "If a neuron's input x is 0, what happens to the gradient update of its weight w during backpropagation?", "options": ["It updates based only on the bias", "The weight update becomes 0", "The learning rate doubles", "It reaches its maximum value"], "correct": [1]}, {"q": "Which statement is TRUE?", "options": ["More layers always mean better performance", "Bias allows neurons to activate even when inputs are zero", "CNNs remove the need for fully connected layers", "The main purpose of convolution is to reduce the number of parameters"], "correct": [1]}]}]}, {"order": 2, "number": "2.1", "slug": "02-convolutional-neural-networks", "title": "Convolutional Neural Networks", "topics": "Images, convolution, padding and stride, pooling, normalization", "lab": "TP2: CNN on CIFAR-10", "quizzes": [{"title": "Lecture 2 – Quiz", "questions": [{"q": "Why are fully connected networks not well suited to image data?", "options": ["They cannot use ReLU", "They ignore spatial structure and have too many parameters", "They cannot handle RGB images", "They cannot be trained with gradient descent"], "correct": [1]}, {"q": "A convolution layer receives an input of size 3 × 32 × 32 and uses a 3 × 5 × 5 filter, with stride = 1 and padding = 0. What is the output size?", "options": ["32 × 32", "30 × 30", "28 × 28", "26 × 26"], "correct": [2]}, {"q": "Input: 3 × 32 × 32. Layer: 10 filters of size 3 × 5 × 5. How many learnable parameters does the layer have?", "options": ["6 billion", "560", "1200", "760"], "correct": [3]}, {"q": "Which padding P keeps the spatial size unchanged for a 5 × 5 kernel (stride 1)?", "options": ["P = 1", "P = 2", "P = 5", "P = 0"], "correct": [1]}, {"q": "Why do we apply BatchNorm before ReLU?", "options": ["To normalise the linear activations before the non-linearity", "To remove negative values", "To reduce the number of parameters", "To reduce the spatial size"], "correct": [0]}, {"q": "Input: 10 × 32 × 32. Apply MaxPool 2 × 2 with stride 2. What is the output shape?", "options": ["10 × 32 × 32", "10 × 16 × 16", "5 × 16 × 16", "10 × 30 × 30"], "correct": [1]}, {"q": "Select the correct sentence.", "options": ["Increasing the number of filters increases the resolution of the output", "Padding can preserve the spatial dimensions while keeping the same kernel size", "Convolution reduces the number of channels", "Stride only affects the number of learnable parameters"], "correct": [1]}, {"q": "Select the correct sentence.", "options": ["Convolution connects every neuron to all input pixels", "Pooling layers have learnable parameters, like convolution layers", "The depth of a convolution filter must match the depth of the image", "Batch Normalization reduces the spatial resolution of the feature maps"], "correct": [2]}]}]}, {"order": 3, "number": "2.2", "slug": "03-cnn-architectures", "title": "CNN Architectures", "topics": "ImageNet, LeNet, AlexNet, ZFNet, VGG, GoogLeNet, ResNet", "lab": "TP3: CNN Architectures", "quizzes": [{"title": "Quiz 3 – CNNs: from AlexNet to ResNet", "questions": [{"q": "Which activation function did AlexNet make popular to speed up training?", "options": ["Sigmoid", "ReLU", "Softmax", "Tanh"], "correct": [1]}, {"q": "Why does VGG have far more parameters than GoogLeNet?", "options": ["VGG uses larger convolution kernels", "VGG has large fully connected layers", "VGG uses more pooling layers", "VGG uses residual connections"], "correct": [1]}, {"q": "In a convolution layer, what decides the number of output feature maps (channels)?", "options": ["Input image width", "Kernel size", "Number of filters", "Stride value"], "correct": [2]}, {"q": "Why were auxiliary classifiers added in GoogLeNet?", "options": ["To increase the number of parameters", "To replace the final classifier", "To help gradients flow and regularise training", "To reduce the number of convolution layers"], "correct": [2]}, {"q": "What is the main idea behind the Inception module in GoogLeNet?", "options": ["Use only very large filters", "Apply several convolution sizes in parallel (1×1, 3×3, 5×5)", "Replace convolution layers with pooling", "Use only 1×1 convolutions"], "correct": [1]}, {"q": "What is the key idea behind ResNet's residual connections?", "options": ["Replace convolution layers with pooling", "Use only fully connected layers", "Use larger filters", "Add skip connections that bypass one or more layers"], "correct": [3]}, {"q": "Which statement about Global Average Pooling (GAP) is TRUE?", "options": ["It turns each feature map into a single value", "It increases the number of parameters in the network", "It replaces fully connected layers with convolution layers", "It increases the spatial resolution of feature maps"], "correct": [0]}, {"q": "True or false: a 1×1 convolution can reduce the number of channels.", "options": ["True", "False"], "correct": [0], "slots": [1, 0]}]}]}, {"order": 4, "number": "3", "slug": "04-transfer-learning", "title": "Transfer Learning", "topics": "Reusing a trained network, feature extraction, fine-tuning", "lab": "TP4: Transfer Learning", "quizzes": [{"title": "Quiz 4", "questions": [{"q": "In Feature Extraction, what happens to the pretrained backbone layers?", "options": ["They are re-initialised with random weights", "They stay frozen: their gradients are not updated", "They are removed from the model", "They are trained with a very high learning rate"], "correct": [1]}, {"q": "A CNN's early layers learn features that are…", "options": ["Task-specific", "Generic", "Specific to ImageNet", "The most expensive to train"], "correct": [1]}, {"q": "You have a large dataset that is very different from ImageNet. Which strategy should you use?", "options": ["Feature Extraction", "Fine-tune the last block only", "Train from scratch", "Full fine-tuning with more epochs"], "correct": [3]}, {"q": "Why is a smaller learning rate used for the backbone than for the head during fine-tuning?", "options": ["The backbone has more parameters, so it needs slower updates", "The backbone layers are read-only and cannot be updated at all", "A large learning rate would destroy the pretrained representations", "Smaller learning rates make training faster on CPU"], "correct": [2]}, {"q": "When adapting a pretrained ResNet-18 to a new 10-class task, which layer must always be replaced?", "options": ["conv1 — it must be retrained from scratch", "layer4 — it is the most task-specific", "The batch normalisation layers", "The final fc layer"], "correct": [3]}, {"q": "Pick the ONE true statement.", "options": ["Using lr = 1e-5 for early layers preserves the pretrained representations", "A high backbone learning rate prevents catastrophic forgetting", "Frozen layers still receive gradient updates during backprop", "Feature extraction works best on large, very different datasets"], "correct": [0]}, {"q": "True or false: early layers always overfit on new datasets.", "options": ["True", "False"], "correct": [1], "slots": [1, 0]}]}]}, {"order": 5, "number": "4", "slug": "05-vision-transformers", "title": "Vision Transformers", "topics": "Transformer, self-attention, ViT", "lab": "TP6: Vision Transformers (TP5 = Smart Bin Challenge mini-project, after TP4)", "quizzes": [{"title": "Quiz 5 – ViT", "questions": [{"q": "Why is positional encoding needed?", "options": ["To reduce the number of tokens", "To tell the model the order of the tokens", "To remove attention heads", "To replace the feed-forward layer"], "correct": [1]}, {"q": "In self-attention, what is compared to compute the attention scores?", "options": ["Query and Key", "Key and Value", "Value and Output", "Input and Softmax"], "correct": [0]}, {"q": "Why do we divide the attention scores by √d?", "options": ["To increase the patch size", "To stabilise large dot products", "To create CLS tokens", "To remove weak tokens"], "correct": [1]}, {"q": "For a 224 × 224 image with 16 × 16 patches, how many patch tokens are created (before the CLS token)?", "options": ["49", "128", "196", "224"], "correct": [2]}, {"q": "What is the main role of the CLS token in ViT?", "options": ["Store pixel colours", "Replace the positional embeddings", "Reduce the patch dimensions", "Summarise the whole image"], "correct": [3]}, {"q": "Which sentence is correct about CNNs and ViTs?", "options": ["CNNs need more data because they have no visual bias", "ViTs divide images into patches and process them as sequences", "ViTs always work better than CNNs on small datasets", "CNNs process images as text tokens"], "correct": [1]}, {"q": "Which sentence is correct about multi-head self-attention in ViT?", "options": ["Different heads can learn different relationships between image patches", "Each attention head uses the same Q, K, V matrices to avoid overfitting", "Multi-head attention replaces the positional embeddings in ViT", "Attention heads process the patches one after another, sequentially"], "correct": [0]}, {"q": "True or false: using smaller patch sizes always improves performance, because the model receives more detailed visual information.", "options": ["True", "False"], "correct": [1], "slots": [1, 0]}]}]}, {"order": 6, "number": "5", "slug": "06-object-detection", "title": "Object Detection", "topics": "Sliding window, region proposals, R-CNN, YOLO", "lab": "TP7: Object Detection with YOLO", "quizzes": [{"title": "Quiz 6 – Object Detection", "questions": [{"q": "IoU threshold: a predicted bounding box is counted as correct when its IoU exceeds which threshold?", "options": ["0.3", "50%", "100%", "0.7"], "correct": [1]}, {"q": "Bounding box representation: a bounding box b is represented as…", "options": ["(bx, by, bw)", "(bx, by, bz, bw)", "(P(Ck), bx, by)", "(bx, by, bw, bH)"], "correct": [3]}, {"q": "The sliding window approach is computationally expensive because:", "options": ["It requires annotating bounding boxes manually", "It computes IoU for every possible object pair", "It runs a classifier at every window position and scale", "It applies NMS before classification"], "correct": [2]}, {"q": "Region proposal pipeline: what is the correct order of steps?", "options": ["Generate regions → crop → classify → refine boxes → remove duplicates", "Classify image → generate regions → refine boxes", "Run CNN on full image → generate regions → classify", "Crop regions → compute IoU → classify → generate proposals"], "correct": [0]}, {"q": "Why is R-CNN slow even though it uses a CNN?", "options": ["The region proposal step generates too few candidates", "IoU computation is expensive for each region", "The CNN is applied separately to each proposed region", "Bounding box regression runs before feature extraction"], "correct": [2]}, {"q": "What fundamental design change does YOLO bring compared with R-CNN?", "options": ["It uses selective search instead of a CNN backbone", "It applies the CNN to each region proposal in parallel", "It replaces IoU with pixel-level accuracy", "It treats detection as a single regression over the full image"], "correct": [3]}, {"q": "Which statement about object detection is correct?", "options": ["A model with IoU = 0.4 on all predictions achieves good localisation", "Sliding window is preferred over YOLO for real-time applications", "R-CNN runs the CNN once on the full image, then crops the features", "WordTree lets detection scale to many classes through a class hierarchy"], "correct": [3]}, {"q": "Which statement about region proposals is FALSE?", "options": ["They group pixels into object-like regions before classification", "Region proposals solve the speed problem that R-CNN has", "They still need a multi-stage pipeline: propose > crop > classify > refine", "Even with good proposals, duplicate detections must be removed"], "correct": [1]}]}]}, {"order": 7, "number": "6", "slug": "07-segment-anything-model-sam", "title": "Segment Anything Model (SAM)", "topics": "Semantic, instance and panoptic segmentation, SAM", "lab": "TP8: Segmentation with SAM", "quizzes": []}];
+const SHAPES = ["▲","◆","●","■","★","⬟"];
+const $ = s => document.querySelector(s);
+let hideAnswers = false;
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmt(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\n/g,"<br>")}
+const qCount = l => l.quizzes.reduce((a,q)=>a+q.questions.length,0);
+const quizId = (l,i) => `${l.slug}--quiz-${i+1}`;
+
+function renderTree(route){
+  $("#tree").innerHTML = DATA.map(l=>{
+    const open = route.lec===l.slug;
+    return `<li class="folder ${open?'open active':''}">
+      <button class="fbtn" data-slug="${l.slug}"><span class="ico">${open?'📂':'📁'}</span>
+      <span class="t">${esc(l.number)}. ${esc(l.title)}</span><span class="n">${qCount(l)||'–'}</span></button>
+      <ul>${l.quizzes.map((q,i)=>`<li><a href="#${quizId(l,i)}">🎯 ${esc(q.title||'Quiz '+(i+1))}</a></li>`).join('')||'<li><a style="pointer-events:none">no quiz in class</a></li>'}</ul></li>`;
+  }).join('');
+  document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{location.hash='#'+b.dataset.slug});
+}
+
+function qHTML(q,n){
+  const correct = new Set(q.correct||[]);
+  const opts = q.options.map((o,i)=>{const c=(q.slots||[])[i]??i;return `<div class="opt o${c%6} ${correct.has(i)?'correct':''}">
+      <span class="sh">${SHAPES[c%6]}</span><span class="lbl">${fmt(o)}</span><span class="tick">✓</span></div>`}).join('');
+  return `<div class="q ${hideAnswers?'':'show'}">
+    <div class="head"><span class="num">Q${n}</span><div class="text">${fmt(q.q)}${correct.size>1?'<span class="multi">select all</span>':''}</div></div>
+    ${q.image?`<img class="shot" src="${esc(q.image)}" alt="">`:''}
+    <div class="opts">${opts}</div>
+    ${q.explanation?`<div class="expl">${fmt(q.explanation)}</div>`:''}
+    <button class="reveal" onclick="this.closest('.q').classList.add('show')">Reveal answer</button>
+  </div>`;
+}
+
+function renderHome(){
+  const total = DATA.reduce((a,l)=>a+qCount(l),0);
+  $("#main").innerHTML = `
+    <div class="hero"><span class="tag">Revision pack</span><h2>Deep Learning for Image Analysis — class quizzes</h2>
+      <p>One folder per lecture. Open a folder to see every Kahoot question asked in class, all the answer choices, and the correct one.</p>
+      <p><b>${total}</b> questions across <b>${DATA.length}</b> lecture folders.</p></div>
+    <div class="cards">${DATA.map(l=>`<a class="card" href="#${l.slug}">
+      <div class="tag">LECTURE ${esc(l.number)}</div><h3>📁 ${esc(l.title)}</h3>
+      <div class="meta">${l.quizzes.length?`${l.quizzes.length} quiz${l.quizzes.length===1?'':'zes'} · ${qCount(l)} questions`:'No quiz in class'}</div></a>`).join('')}</div>`;
+}
+
+function renderLecture(l,scrollTo){
+  const body = l.quizzes.length ? l.quizzes.map((z,i)=>`
+    <section class="quiz" id="quiz-${i+1}"><h3>🎯 ${esc(z.title||'Quiz '+(i+1))}</h3>
+      <div class="qmeta">${z.questions.length} question${z.questions.length===1?'':'s'}${z.date?' · '+esc(z.date):''}</div>
+      ${z.questions.map((q,k)=>qHTML(q,k+1)).join('')}</section>`).join('')
+    : `<div class="empty">No quiz was done in class for this lecture.</div>`;
+  $("#main").innerHTML = `
+    <div class="crumb"><a href="#home">All lectures</a> / ${esc(l.slug)}</div>
+    <div class="bar"><span></span><label class="toggle"><input type="checkbox" id="hide" ${hideAnswers?'checked':''}> Self-test mode (hide answers)</label></div>
+    <div class="hero"><span class="tag">Lecture ${esc(l.number)}</span><h2>${esc(l.title)}</h2></div>${body}`;
+  $("#hide").onchange = e => { hideAnswers = e.target.checked; renderLecture(l,scrollTo); };
+  if(scrollTo){const el=document.getElementById(scrollTo); if(el) el.scrollIntoView();} else window.scrollTo(0,0);
+}
+
+function route(){
+  const parts = location.hash.replace(/^#/,'').split('--');
+  const l = DATA.find(x=>x.slug===parts[0]);
+  renderTree({lec:l&&l.slug});
+  if(!l) return renderHome();
+  renderLecture(l, parts[1]);
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
